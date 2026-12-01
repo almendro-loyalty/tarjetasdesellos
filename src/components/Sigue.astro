@@ -1,0 +1,10 @@
+---
+import { PAGINAS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = PAGINAS.filter((x) => x.href !== path);
+---
+<nav class="sigue" aria-label="Sigue leyendo">
+  <h2>Sigue en el pliego</h2>
+  <ul>{items.map((x) => <li><a href={x.href}>{x.t}</a></li>)}<li><a href="/">Portada de Pliego</a></li></ul>
+</nav>

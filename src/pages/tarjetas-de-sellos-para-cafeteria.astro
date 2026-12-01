@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Galeria from '../components/Galeria.astro';
+import Firma from '../components/Firma.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/tarjetas-de-sellos-para-cafeteria/';
+const faq = [
+  { q: '¿Cuántas casillas debe tener una tarjeta de sellos de cafetería?', a: 'Depende de cada cuánto vuelve tu cliente. Si viene casi todos los días, 10 o 12 casillas; si viene una o dos veces por semana, 8. Haz la cuenta con tu propio ritmo de visitas.' },
+  { q: '¿Se sella por bebida o por visita?', a: 'Elige una regla y escríbela en la tarjeta. Por visita es más fácil de explicar en la barra; por bebida premia a quien pide para varios. Lo importante es que todo tu equipo selle igual.' },
+  { q: '¿Qué premio pongo?', a: 'Algo que tu cliente quiera y que a ti te cueste poco frente a lo que vendiste para llegar ahí. Una bebida de la carta suele bastar. Escríbelo claro en la tarjeta para evitar discusiones en la caja.' },
+  { q: '¿Puedo cambiar la taza por mi logo?', a: 'Sí. El dibujo de la esquina está en el archivo como un grupo aparte: bórralo y pon tu logo dentro de la zona segura.' },
+];
+---
+<Base
+  title="Tarjetas de sellos para cafetería: 3 diseños editables"
+  description="Diseños de tarjetas de sellos para cafetería con ficha técnica: 8, 10 o 12 casillas, medidas de imprenta y archivo editable. Qué sellar y qué premio poner."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas-tarjetas-de-sellos/' }, { name: 'Cafetería', path }]), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas-tarjetas-de-sellos/' }, { name: 'Cafetería', path }]} />
+  <Firma texto="Pliego de cafetería · 3 diseños" />
+  <h1>Tarjetas de sellos para <em>cafetería</em>, con su ficha</h1>
+  <p class="lead">Tres diseños pensados para una barra de café: uno blanco de 10 casillas, uno azul de 8 y uno negro de 12. Toca uno, revisa la ficha y descárgalo editable.</p>
+
+  <Galeria oficio="cafeteria" campaign="tarjetas-de-sellos-para-cafeteria" />
+
+  <div class="prosa">
+    <h2>Por qué una cafetería necesita su propia tarjeta</h2>
+    <p>En una cafetería el cliente vuelve seguido y paga poco cada vez. Esa combinación hace que la tarjeta de sellos funcione mejor aquí que en casi cualquier otro oficio: el premio llega pronto, el cliente lo ve venir y la tarjeta se queda en la cartera porque la usa varias veces por semana. Pero también obliga a pensar bien el diseño, porque la tarjeta pasa por muchas manos, muchas veces, y junto a vasos que gotean.</p>
+    <p>Los tres diseños de este pliego responden a eso: casillas grandes para sellar rápido en la barra, nombre del negocio arriba para que se reconozca en la cartera y premio escrito en una línea, sin letra chica.</p>
+
+    <h2>Los tres diseños, uno por uno</h2>
+    <h3>Clásica · 10 casillas</h3>
+    <p>Fondo blanco del papel, tinta negra y la casilla del premio en azul. Es la más barata de imprimir porque no lleva fondo a sangre, y la más fácil de sellar: el sello se ve sobre blanco con cualquier tinta. Funciona en cafeterías de barrio donde el mismo cliente pasa varias veces por semana.</p>
+    <h3>Plancha · 8 casillas</h3>
+    <p>Fondo azul a sangre con tinta clara y premio en naranja. Ocho casillas grandes, en dos filas de cuatro. Pensada para quien viene una o dos veces por semana. Ojo con la tinta del sello: sobre azul, una tinta oscura se ve poco. Prueba una tinta clara o deja que el sello sea en relieve.</p>
+    <h3>Registro · 12 casillas</h3>
+    <p>Fondo negro a sangre, tinta clara y premio en naranja. Doce casillas en dos filas de seis, para clientes que pasan casi a diario por su café de la mañana. Es la que más se nota en una cartera. Las casillas son más chicas: mide la cara de tu sello antes de elegirla.</p>
+
+    <h2>Qué sellar en una cafetería</h2>
+    <p>La regla tiene que caber en una frase y estar impresa en la tarjeta. Las tres más comunes:</p>
+    <ul>
+      <li><b>Un sello por visita.</b> Lo más simple de aplicar en la barra. Nadie tiene que contar nada.</li>
+      <li><b>Un sello por bebida.</b> Premia a quien pide para la oficina. Exige que el barista cuente bien.</li>
+      <li><b>Un sello por compra desde cierto monto.</b> Sirve si vendes comida y quieres subir el ticket. Escribe el monto en tu moneda en el reverso.</li>
+    </ul>
+    <p>Si dudas, empieza con un sello por visita. Siempre puedes cambiar la regla en el siguiente tiraje; lo que no conviene es cambiarla con tarjetas a medio llenar.</p>
+
+    <h2>Qué premio poner</h2>
+    <p>El premio tiene que dar ganas y no hacerte perder. Haz esta cuenta con tus números: multiplica tu ticket promedio por el número de casillas, y compáralo con lo que te cuesta a ti el premio (no lo que cuesta en la carta). Si el premio es una bebida, lo que regalas es su costo de insumos, no su precio. Esa diferencia es la que hace que la tarjeta valga la pena.</p>
+    <p>Algunas ideas que funcionan en una barra: la bebida de la casa, cualquier bebida de la carta, una bebida y un pan, o subir de tamaño. Evita premios que dependan de existencias, como «el postre del día», salvo que siempre tengas.</p>
+
+    <h2>Detalles de imprenta para cafetería</h2>
+    <ul>
+      <li><b>Acabado mate o sin acabado.</b> La tinta del sello necesita agarrar. Sobre plastificado brillante suele correrse.</li>
+      <li><b>Papel grueso.</b> La tarjeta va a doblarse en la cartera. Pide a tu imprenta la cartulina que usa para tarjetas de presentación.</li>
+      <li><b>Reverso útil.</b> Horario, dirección y la regla del sello. Nada más.</li>
+      <li><b>Tiraje corto primero.</b> Imprime pocas, mira cómo se comportan una semana y ajusta antes de pedir más.</li>
+    </ul>
+    <p>Todas las medidas están explicadas en la guía de <a href="/medidas-tarjeta-de-sellos/">medidas de tarjeta de sellos</a>, con una calculadora de cuántas caben en tu hoja.</p>
+
+    <h2>La tarjeta que se queda en otra cartera</h2>
+    <p>En cafetería pasa mucho: el cliente llena siete casillas, cambia de cartera y empieza otra tarjeta. Si te pasa, marca la casilla «versión digital» en la ficha de arriba: te muestra el mismo diseño en un celular. La guía de <a href="/tarjeta-de-sellos-digital/">tarjeta de sellos digital</a> explica qué cambia y qué no.</p>
+    <p>¿Buscas otros oficios? El <a href="/plantillas-tarjetas-de-sellos/">pliego completo de plantillas</a> tiene 12 diseños, y hay una guía de <a href="/tarjetas-de-sellos-para-barberia/">tarjetas de sellos para barbería</a>.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+  </div>
+  <Sigue path={path} />
+</Base>

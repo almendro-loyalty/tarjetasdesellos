@@ -1,0 +1,16 @@
+# Pliego
+
+> Galería en español de tarjetas de sellos para imprimir, ordenada por oficio (cafetería, barbería, panadería, lavandería, heladería, estética), para diseñadores, imprentas y dueños de negocios chicos en América Latina. Cada diseño trae ficha técnica (85 × 55 mm, sangrado 3 mm, zona segura 4 mm, casillas y colores) y archivo SVG editable que se arma en el navegador.
+
+## Galería
+- [Plantillas de tarjetas de sellos](https://tarjetasdesellos.com/plantillas-tarjetas-de-sellos/): 12 diseños con filtro por oficio, ficha técnica, descarga SVG editable y casilla «versión digital».
+- [Tarjetas de sellos para cafetería](https://tarjetasdesellos.com/tarjetas-de-sellos-para-cafeteria/): 3 diseños (8, 10 y 12 casillas), qué sellar y qué premio poner.
+- [Tarjetas de sellos para barbería](https://tarjetasdesellos.com/tarjetas-de-sellos-para-barberia/): 3 diseños (6, 8 y 10 casillas) para visitas cada pocas semanas.
+
+## Guías
+- [Medidas de tarjeta de sellos](https://tarjetasdesellos.com/medidas-tarjeta-de-sellos/): medida final, sangrado, zona segura, casillas y calculadora de cuántas tarjetas caben por hoja.
+- [Tarjeta de sellos digital](https://tarjetasdesellos.com/tarjeta-de-sellos-digital/): qué cambia al pasar el diseño de papel al celular; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://tarjetasdesellos.com/sobre-nosotros/)
+- [Privacidad](https://tarjetasdesellos.com/privacidad/)

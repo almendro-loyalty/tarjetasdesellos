@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Firma from '../components/Firma.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+import { DISENOS, tarjetaSVG } from '../data/disenos';
+const path = '/tarjeta-de-sellos-digital/';
+const ej = DISENOS.find((d) => d.id === 'caf-plancha')!;
+const faq = [
+  { q: '¿Qué es una tarjeta de sellos digital?', a: 'Es la misma tarjeta de sellos de papel, pero guardada en el celular de tu cliente. Tiene tu nombre, tus colores, tus casillas y tu premio; en lugar de un sello de tinta, cada visita se marca desde el celular del negocio.' },
+  { q: '¿Mi cliente tiene que descargar una app?', a: 'Depende de la herramienta. Algunas viven en la billetera del celular y no piden descargar nada; otras sí piden una app. Si quieres que la usen, mejor una que no pida descargar nada.' },
+  { q: '¿Puedo usar el mismo diseño que en papel?', a: 'Casi. Se conservan los colores, el logo, el nombre, el número de casillas y el premio. Lo que cambia es el formato: la billetera del celular acomoda los elementos a su manera, así que no hay sangrado ni marcas de corte.' },
+  { q: '¿Tengo que dejar de imprimir?', a: 'No. Puedes tener las dos un tiempo: papel para quien la pide y digital para quien prefiere el celular. Lo importante es que la regla del sello y el premio sean iguales en las dos.' },
+  { q: '¿Cuánto cuesta?', a: 'Cada herramienta tiene su precio. La que recomendamos, Almendro, cuesta menos de $1 al día y tiene 7 días de prueba gratis.' },
+];
+---
+<Base
+  title="Tarjeta de sellos digital: tu diseño en el celular"
+  description="Qué es una tarjeta de sellos digital, qué cambia frente al papel y cómo pasar tu diseño impreso al celular de tu cliente sin perder tu marca."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Tarjeta digital', path }]), faqLd(faq)]}
+  sticky={true}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Tarjeta digital', path }]} />
+  <Firma texto="Del pliego al celular" />
+  <h1>La tarjeta de sellos digital: <em>el mismo diseño</em>, sin papel</h1>
+  <p class="lead">Una tarjeta de sellos digital es tu tarjeta de papel guardada en el celular de tu cliente. Mismo nombre, mismos colores, mismas casillas, mismo premio. Lo que desaparece es lo que el taller conoce bien: el corte, el sangrado, la tinta que se corre y la tarjeta que se queda en otra cartera.</p>
+
+  <div class="digital" style="max-width:820px">
+    <div class="cel"><Fragment set:html={tarjetaSVG(ej, { recorte: true })} /><small>Versión digital · ejemplo</small></div>
+    <div>
+      <p style="margin:0 0 8px"><b>En papel:</b> 85 × 55 mm, 3 mm de sangrado, 8 casillas de 9,5 mm, fondo azul a sangre.</p>
+      <p style="margin:0"><b>En el celular:</b> el mismo azul, el mismo nombre y las mismas 8 casillas. Sin medidas de imprenta: la billetera del celular la acomoda.</p>
+    </div>
+  </div>
+
+  <div class="prosa">
+    <h2>Qué es, explicado desde el taller</h2>
+    <p>Quien diseña tarjetas de sellos piensa en milímetros: medida al corte, zona segura, diámetro de las casillas, tinta del sello. En la versión digital, ninguno de esos números importa. La tarjeta no se corta, no se moja y no necesita un sello de goma. Lo que sí importa es lo mismo que en papel: que se reconozca tu negocio de un vistazo, que la regla del sello sea clara y que el premio dé ganas.</p>
+    <p>Funciona así: tu cliente guarda la tarjeta en su celular, normalmente escaneando un código QR en tu mostrador. Cada vez que vuelve, en lugar de poner un sello de tinta, lo marcas desde el celular o la computadora del negocio. Tu cliente ve en su pantalla cuántas casillas lleva y cuántas le faltan. Cuando completa la tarjeta, le das el premio, igual que en papel.</p>
+
+    <h2>Qué se conserva de tu diseño de papel</h2>
+    <ul>
+      <li><b>Los colores.</b> El fondo y la tinta de tu tarjeta impresa se pueden repetir en la digital. Si tu tarjeta es azul con letras claras, la digital también.</li>
+      <li><b>El logo y el nombre.</b> Van arriba, como en el pliego. Prepara tu logo en un archivo cuadrado, con fondo transparente.</li>
+      <li><b>El número de casillas.</b> Si tu tarjeta de papel tiene 8, la digital también. Tu cliente no tiene que aprender nada nuevo.</li>
+      <li><b>El premio.</b> El mismo texto, palabra por palabra. Si en papel decía «al completar: una bebida de regalo», en el celular dice lo mismo.</li>
+    </ul>
+
+    <h2>Qué cambia</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>En papel</th><th>En el celular</th></tr></thead>
+      <tbody>
+        <tr><td>Medida al corte, sangrado y zona segura</td><td>No aplican: la pantalla acomoda la tarjeta</td></tr>
+        <tr><td>Casillas medidas para tu sello de goma</td><td>Casillas que se marcan desde el celular del negocio</td></tr>
+        <tr><td>Tiraje: imprimes cientos y esperas que alcancen</td><td>Sin tiraje: cada cliente nuevo la guarda cuando quiere</td></tr>
+        <tr><td>Fuentes convertidas a contornos</td><td>La billetera del celular usa su propia letra para los textos</td></tr>
+        <tr><td>La tarjeta vive en la cartera</td><td>La tarjeta vive en el celular</td></tr>
+        <tr><td>No sabes quién tiene tarjetas a medio llenar</td><td>Ves quién vuelve y quién dejó de venir</td></tr>
+      </tbody>
+    </table></div>
+    <p>La diferencia más grande no es de diseño. Es que la tarjeta de papel no te dice nada: no sabes cuántas imprimiste que nunca volvieron, ni quién tiene seis casillas y dejó de venir. La digital sí, y con eso puedes hacer algo: mandarle una notificación a quien hace tiempo no viene.</p>
+
+    <h2>Cómo pasar tu diseño del pliego al celular</h2>
+    <ol>
+      <li><b>Elige el diseño en papel.</b> Si todavía no lo tienes, toma uno del <a href="/plantillas-tarjetas-de-sellos/">pliego de plantillas</a> y marca la casilla «versión digital» para ver cómo se vería.</li>
+      <li><b>Separa tus colores.</b> Anota el código del fondo y de la tinta. En cada ficha del pliego vienen escritos.</li>
+      <li><b>Prepara el logo.</b> Cuadrado, con fondo transparente y legible en chico. El dibujo del oficio del pliego también sirve si no tienes logo.</li>
+      <li><b>Copia la regla y el premio.</b> Mismo número de casillas, misma frase de premio.</li>
+      <li><b>Pon el QR en tu mostrador.</b> Imprime el código en una tarjeta del mismo tamaño que tu tarjeta de sellos y déjalo junto a la caja: así el taller sigue teniendo trabajo.</li>
+    </ol>
+
+    <h2>¿Papel o digital? Cuándo conviene cada una</h2>
+    <p>El papel sigue teniendo su lugar. Es tangible, se puede regalar en la primera compra sin pedir nada, y a algunos clientes les gusta ver el sello de tinta. Si tu negocio es de paso, con clientes que vienen una sola vez, una tarjeta de papel bien diseñada puede bastar.</p>
+    <p>La digital conviene cuando tu negocio vive de que el mismo cliente vuelva: la cafetería de todos los días, la barbería cada tres semanas, la lavandería del barrio. Ahí, cada tarjeta perdida es un cliente que empieza de cero, y cada cliente que deja de venir es alguien a quien podrías haber invitado a volver.</p>
+    <p>Muchos negocios hacen las dos durante un tiempo. La regla de oro: que el premio y el número de casillas sean iguales en papel y en digital, para que nadie sienta que una vale más que la otra.</p>
+
+    <h2>Lo que la versión digital no resuelve</h2>
+    <p>No hace que un mal premio funcione. Si tu premio no da ganas, en papel o en el celular, la tarjeta no se llena. Tampoco reemplaza al equipo: si en la caja no ofrecen la tarjeta, nadie la guarda. Y no todos tus clientes la van a querer en el celular; ten unas cuantas de papel para ellos.</p>
+  </div>
+
+  <Transicion campaign="transicion" titulo="Por qué tu tarjeta de sellos tiene que vivir en el celular" />
+
+  <Almendro campaign="transicion" ampliada={true} />
+
+  <section class="prosa faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Preguntas frecuentes</h2>
+    {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    <p>Para el papel, sigue con las <a href="/medidas-tarjeta-de-sellos/">medidas de tarjeta de sellos</a> o los diseños para <a href="/tarjetas-de-sellos-para-cafeteria/">cafetería</a> y <a href="/tarjetas-de-sellos-para-barberia/">barbería</a>.</p>
+  </section>
+  <Sigue path={path} />
+</Base>

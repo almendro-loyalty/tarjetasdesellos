@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Galeria from '../components/Galeria.astro';
+import Firma from '../components/Firma.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/plantillas-tarjetas-de-sellos/';
+const pasos = [
+  { name: 'Elige el diseño por oficio', text: 'Filtra el pliego por tu oficio o por el más parecido, y toca el diseño para abrir su ficha.' },
+  { name: 'Revisa la ficha', text: 'Confirma medida final, sangrado, zona segura, número de casillas y colores antes de descargar.' },
+  { name: 'Descarga el archivo editable', text: 'Baja el SVG: trae el diseño con sangrado y marcas de corte, y los textos como texto.' },
+  { name: 'Cambia nombre, premio y logo', text: 'Abre el SVG en tu editor de vectores, cambia «TU NEGOCIO» y la línea del premio, y pon tu logo en el lugar del dibujo.' },
+  { name: 'Exporta para la imprenta', text: 'Convierte los textos a contornos, exporta a PDF con sangrado y pide una prueba antes del tiraje.' },
+];
+const faq = [
+  { q: '¿Puedo usar estas plantillas para un cliente?', a: 'Sí. Puedes usarlas en tu negocio o en el de tu cliente, cambiarlas y mandarlas a imprimir. Lo que no tiene sentido es revenderlas tal cual como plantilla.' },
+  { q: '¿Por qué SVG y no otro formato?', a: 'Porque es vectorial: se amplía sin perder calidad, lo abre cualquier editor de vectores y los textos siguen siendo texto. Desde ahí exportas al formato que pida tu imprenta.' },
+  { q: '¿Qué fuentes usan los diseños?', a: 'El nombre del negocio va en una serif de alto contraste y los datos en una monoespaciada. Si tu equipo no las tiene, el editor pondrá otra; elige la tuya y convierte los textos a contornos antes de mandar el archivo.' },
+  { q: '¿La última casilla por qué es distinta?', a: 'Es la del premio. Va rellena con el color de acento y una estrella para que tu cliente vea de lejos cuánto le falta. Si prefieres que todas sean iguales, borra el relleno.' },
+];
+---
+<Base
+  title="Plantillas de tarjetas de sellos editables por oficio"
+  description="12 plantillas de tarjetas de sellos por oficio con ficha técnica: medida, sangrado, zona segura y casillas. Descarga el archivo SVG editable."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path }]), howToLd('Cómo usar una plantilla de tarjeta de sellos', pasos), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path }]} />
+  <Firma texto="Pliego completo · 12 diseños" />
+  <h1>El pliego de <em>plantillas</em> de tarjetas de sellos</h1>
+  <p class="lead">Elige el oficio, toca un diseño y lee su ficha. Si te sirve, descárgalo editable. Marca la casilla «versión digital» para ver ese mismo diseño en un celular.</p>
+
+  <Galeria campaign="plantillas-tarjetas-de-sellos" filtros={true} />
+
+  <div class="prosa">
+    <h2>Qué trae cada plantilla</h2>
+    <p>Cada diseño del pliego es una tarjeta de sellos completa, no un fondo bonito con un hueco. Trae el nombre del negocio, una línea que dice el oficio, las casillas medidas para que entre un sello de goma común y una línea final con el premio. La última casilla va marcada con el color de acento: es la que tu cliente quiere llenar.</p>
+    <p>El archivo que descargas mide 103 × 73 mm. Dentro van los 85 × 55 mm de la tarjeta, 3 mm de sangrado alrededor y, más afuera, las marcas de corte en las cuatro esquinas. Si tu imprenta arma el pliego por su cuenta, puede borrar las marcas; si te pide el archivo «con marcas», ya las tiene.</p>
+
+    <h2>Cómo usar una plantilla, paso a paso</h2>
+    <ol>
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+    <p>Un detalle del taller: no cambies el tamaño de las casillas sin revisar tu sello. Mide el diámetro de la cara del sello que vas a usar y compáralo con el que dice la ficha. Si tu sello es más grande, elige un diseño con menos casillas; si es más chico, el que quieras.</p>
+
+    <h2>Cuántas casillas elegir</h2>
+    <p>El pliego trae diseños de 6, 8, 10 y 12 casillas. No hay un número correcto para todos; hay uno que encaja con la frecuencia con la que tu cliente vuelve. Piensa en cuántas visitas hace un cliente normal en un mes y en cuánto tiempo quieres que llegue al premio. Si la tarjeta tarda demasiado en llenarse, se olvida en un cajón; si se llena en dos semanas, regalas demasiado seguido.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Casillas</th><th>Encaja con</th><th>En el pliego</th></tr></thead>
+      <tbody>
+        <tr><td>6</td><td>Servicios que se repiten cada pocas semanas</td><td>Barbería · Plancha, Estética · Clásica</td></tr>
+        <tr><td>8</td><td>Visitas semanales o cada dos semanas</td><td>Cafetería · Plancha, Barbería · Registro, Lavandería · Plancha, Heladería · Prueba</td></tr>
+        <tr><td>10</td><td>Visitas varias veces al mes</td><td>Cafetería · Clásica, Barbería · Clásica, Panadería · Prueba, Lavandería · Registro</td></tr>
+        <tr><td>12</td><td>Compras casi diarias</td><td>Cafetería · Registro, Panadería · Bond</td></tr>
+      </tbody>
+    </table></div>
+    <p>Son puntos de partida. La cuenta final es tuya: tú sabes cada cuánto vuelve tu cliente y cuánto te cuesta el premio.</p>
+
+    <h2>Antes de mandar a imprimir</h2>
+    <ul>
+      <li><b>Textos a contornos.</b> Así la imprenta ve exactamente lo que tú ves, aunque no tenga tus fuentes.</li>
+      <li><b>Fondo hasta el sangrado.</b> En los diseños con fondo de color, el color llega hasta el borde del sangrado. No lo recortes.</li>
+      <li><b>Nada importante fuera de la zona segura.</b> Ni el nombre, ni el premio, ni la última casilla.</li>
+      <li><b>Prueba de color.</b> El color en pantalla y en papel no es igual. Pide una prueba impresa antes de aprobar el tiraje.</li>
+      <li><b>Acabado mate.</b> Sobre papel brillante la tinta del sello suele tardar más en secar y puede correrse. Pregunta a tu imprenta qué acabado recomienda para sellar.</li>
+      <li><b>Reverso.</b> Si quieres reverso (dirección, horario, redes), usa el mismo sangrado y la misma zona segura.</li>
+    </ul>
+    <p>La guía de <a href="/medidas-tarjeta-de-sellos/">medidas de tarjeta de sellos</a> explica cada número de la ficha y trae una calculadora de cuántas tarjetas caben en tu hoja.</p>
+
+    <h2>Diseños por oficio</h2>
+    <p>Si buscas un oficio en concreto, hay guías con sus diseños y lo que conviene sellar: <a href="/tarjetas-de-sellos-para-cafeteria/">tarjetas de sellos para cafetería</a> y <a href="/tarjetas-de-sellos-para-barberia/">tarjetas de sellos para barbería</a>. Panadería, lavandería, heladería y estética están en este pliego con el filtro de arriba.</p>
+
+    <h2>Y si tu cliente no carga la tarjeta</h2>
+    <p>Pasa. La tarjeta de papel vive en la cartera y la cartera cambia. Por eso cada ficha trae la casilla «versión digital»: te enseña el mismo diseño en un celular, con las mismas casillas y el mismo premio. Si te interesa, la guía de <a href="/tarjeta-de-sellos-digital/">tarjeta de sellos digital</a> explica qué cambia en el diseño cuando deja el papel.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+  </div>
+  <Sigue path={path} />
+</Base>

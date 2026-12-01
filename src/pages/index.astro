@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Barra from '../components/Barra.astro';
+import { PAGINAS, faqLd } from '../data/site';
+import { DISENOS, OFICIOS, tarjetaSVG } from '../data/disenos';
+const muestra = ['caf-clasica', 'bar-plancha', 'pan-prueba', 'lav-registro'].map((id) => DISENOS.find((d) => d.id === id)!);
+const destino: Record<string, string> = { cafeteria: '/tarjetas-de-sellos-para-cafeteria/', barberia: '/tarjetas-de-sellos-para-barberia/' };
+const faq = [
+  { q: '¿Las tarjetas de sellos de Pliego se pueden usar en mi negocio?', a: 'Sí. Descargas el archivo, cambias el nombre del negocio y el premio, y lo mandas a tu imprenta. No pedimos registro ni datos.' },
+  { q: '¿En qué formato viene el archivo?', a: 'En SVG: un archivo vectorial que abre cualquier editor de vectores y muchos navegadores. Los textos vienen como texto, así que los cambias sin redibujar nada.' },
+  { q: '¿Qué medida tienen?', a: 'Todas miden 85 × 55 mm al corte, con 3 mm de sangrado por lado y una zona segura de 4 mm. Si tu imprenta trabaja otra medida, la página de medidas te dice cómo ajustarlo.' },
+  { q: '¿Hay versión digital del mismo diseño?', a: 'Cada ficha trae la casilla «versión digital», que te muestra el mismo diseño en un celular. Si te convence, te decimos cómo crearla.' },
+];
+---
+<Base
+  title="Tarjetas de sellos: plantillas por oficio | Pliego"
+  description="Galería de tarjetas de sellos por oficio: cafetería, barbería, panadería y más. Cada diseño con ficha técnica, medidas de imprenta y archivo editable."
+  path="/"
+  ld={[faqLd(faq)]}
+  sticky={true}
+>
+  <section class="hero pliego-fondo">
+    <div>
+      <p class="kicker">Galería por oficio · taller abierto</p>
+      <h1>Tarjetas de sellos para imprimir, <em>por oficio</em> y con ficha técnica</h1>
+      <p>Un pliego con 12 diseños de tarjeta de sellos para cafetería, barbería, panadería, lavandería, heladería y estética. Cada uno trae su ficha: medida al corte, sangrado, zona segura, casillas y colores. Lo descargas editable y lo llevas a tu imprenta.</p>
+      <p><a class="btn" href="/plantillas-tarjetas-de-sellos/">Ver el pliego completo</a></p>
+    </div>
+    <div class="pliego corte">
+      <ul class="galeria mini">
+        {muestra.map((d) => (
+          <li><a class="carta" href={destino[d.oficio] ?? '/plantillas-tarjetas-de-sellos/'}><Fragment set:html={tarjetaSVG(d, { recorte: true })} /><span>{OFICIOS[d.oficio]} · {d.casillas} casillas</span></a></li>
+        ))}
+      </ul>
+      <p class="pl-spec">85 × 55 mm · sangrado 3 mm · 10 casillas · archivo editable</p>
+    </div>
+  </section>
+
+  <div class="prosa">
+    <h2>Un catálogo para quien diseña e imprime</h2>
+    <p>Pliego no es un generador. Es una galería ordenada por oficio, pensada para dos personas: el diseñador que recibe el encargo «hazme una tarjeta de sellos para la cafetería» y la imprenta que tiene que entregarla bien cortada. Por eso cada diseño viene con lo que se pregunta en el taller y casi nunca está en una plantilla suelta: a qué medida se corta, cuánto sangrado lleva, dónde termina la zona segura, cuántas casillas tiene y de qué diámetro, y con qué colores se imprime.</p>
+    <p>Los diseños son nuestros y los puedes usar en tu negocio o en el de tu cliente. Cambia «TU NEGOCIO» por el nombre, ajusta el premio y pon tu logo en el lugar del dibujo. Lo demás ya está medido.</p>
+
+    <h2>Cómo se lee una ficha</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Dato</th><th>Qué significa en el taller</th></tr></thead>
+      <tbody>
+        <tr><td>Medida final</td><td>El tamaño de la tarjeta ya cortada. En el pliego todas miden 85 × 55 mm.</td></tr>
+        <tr><td>Sangrado</td><td>Lo que el fondo se extiende más allá del corte, 3 mm por lado, para que no quede un hilo blanco si la guillotina se mueve.</td></tr>
+        <tr><td>Zona segura</td><td>Margen de 4 mm hacia dentro del corte. Textos, casillas y logo van dentro.</td></tr>
+        <tr><td>Casillas</td><td>Cuántos sellos caben y de qué diámetro, para que el sello de tu negocio entre sin pisar la línea.</td></tr>
+        <tr><td>Colores</td><td>Los colores del diseño, con su código. Antes de imprimir un tiraje, pide una prueba de color.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sep" aria-hidden="true"></div>
+
+  <section class="prosa" aria-labelledby="oficios-h">
+    <h2 id="oficios-h">Por oficio</h2>
+    <p>Cada oficio tiene un ritmo de visitas distinto, y eso cambia cuántas casillas conviene poner. Una barra de café recibe al mismo cliente varias veces por semana; una barbería, cada pocas semanas. Por eso el pliego no trae el mismo diseño con otro dibujo: trae otra cuenta.</p>
+    <ul>
+      {Object.entries(OFICIOS).map(([k, v]) => {
+        const n = DISENOS.filter((d) => d.oficio === k).length;
+        return <li><b>{v}:</b> {n} {n === 1 ? 'diseño' : 'diseños'}{destino[k] ? <> · <a href={destino[k]}>guía para {v.toLowerCase()}</a></> : ''}</li>;
+      })}
+    </ul>
+    <p>¿Tu oficio no está? Elige el diseño con el ritmo de visitas más parecido al tuyo y cambia el dibujo. La <a href="/plantillas-tarjetas-de-sellos/">galería completa</a> te deja filtrar por oficio.</p>
+  </section>
+
+  <section aria-labelledby="guias-h">
+    <h2 id="guias-h">El resto del pliego</h2>
+    <ul class="galeria" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      {PAGINAS.map((p) => (
+        <li class="ficha" style="margin:0"><Barra /><h3 style="font-size:21px;padding-right:66px"><a href={p.href}>{p.t}</a></h3><p style="margin:0;font-size:14px">{p.d}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prosa faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Preguntas del taller</h2>
+    {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+  </section>
+
+  <Almendro campaign="home" />
+</Base>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Galeria from '../components/Galeria.astro';
+import Firma from '../components/Firma.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/tarjetas-de-sellos-para-barberia/';
+const faq = [
+  { q: '¿Cuántas casillas para una barbería?', a: 'Menos que en una cafetería, porque el cliente vuelve cada pocas semanas. Entre 6 y 10 casillas, según cada cuánto se corta el pelo tu cliente normal.' },
+  { q: '¿Se sella el corte o cualquier servicio?', a: 'Lo que tú decidas, pero escríbelo en la tarjeta. Sellar cualquier servicio es más fácil de explicar; sellar solo cortes evita que alguien llene la tarjeta con servicios chicos.' },
+  { q: '¿Qué premio funciona en barbería?', a: 'Un servicio: un corte, un arreglo de barba o un servicio extra. Elige uno que tu equipo pueda dar sin desordenar la agenda.' },
+  { q: '¿Cómo evito sellos falsos?', a: 'Usa un sello propio con tu logo, no uno genérico, y guárdalo en la caja. Aun así, la tarjeta de papel se puede copiar; si te preocupa, mira la versión digital.' },
+];
+---
+<Base
+  title="Tarjetas de sellos para barbería: diseños con ficha"
+  description="Tres diseños de tarjetas de sellos para barbería, de 6, 8 y 10 casillas, con ficha técnica y archivo editable. Qué sellar, qué premio y cómo imprimir."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas-tarjetas-de-sellos/' }, { name: 'Barbería', path }]), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path: '/plantillas-tarjetas-de-sellos/' }, { name: 'Barbería', path }]} />
+  <Firma texto="Pliego de barbería · 3 diseños" />
+  <h1>Tarjetas de sellos para <em>barbería</em>, de 6 a 10 casillas</h1>
+  <p class="lead">En una barbería el cliente vuelve cada pocas semanas, así que la tarjeta tiene que llenarse a ese ritmo. Aquí van tres diseños con su ficha: toca uno y descárgalo editable.</p>
+
+  <Galeria oficio="barberia" campaign="tarjetas-de-sellos-para-barberia" />
+
+  <div class="prosa">
+    <h2>El ritmo de una barbería</h2>
+    <p>Una barbería vive de clientes que vuelven. Pero vuelven más espaciado que en una cafetería: cada dos, tres o cuatro semanas, según el corte. Eso cambia el diseño de la tarjeta de sellos en tres cosas. Primero, menos casillas, porque una tarjeta de 12 tardaría casi un año en llenarse y se perdería antes. Segundo, una tarjeta más resistente, porque va a vivir meses en una cartera. Tercero, un premio que se sienta grande, porque el cliente esperó para llegar.</p>
+    <p>Los tres diseños de este pliego están medidos para eso. Las casillas son grandes porque en la caja de una barbería se sella con calma, y el premio va en una línea completa al pie.</p>
+
+    <h2>Los tres diseños</h2>
+    <h3>Plancha · 6 casillas</h3>
+    <p>Fondo azul a sangre, marco punteado y premio en naranja. Seis casillas en una sola fila, grandes y fáciles de sellar. Es la más rápida de llenar: encaja si tu cliente se corta cada dos o tres semanas y quieres que llegue al premio en pocos meses.</p>
+    <h3>Registro · 8 casillas</h3>
+    <p>Fondo negro a sangre, sin marco, tinta clara y premio en naranja. Ocho casillas en dos filas. Es la más sobria del pliego y la que mejor combina con barberías de estilo clásico. Sobre negro, sella con tinta clara o metálica; una tinta negra no se va a ver.</p>
+    <h3>Clásica · 10 casillas</h3>
+    <p>Fondo blanco del papel, marco fino y premio en azul. Diez casillas en dos filas de cinco. Pensada para barberías con servicios cortos además del corte (arreglo de barba, cejas, lavado) que también se sellan. Es la más barata de imprimir.</p>
+
+    <h2>Cómo calcular cuántas casillas</h2>
+    <p>Haz una cuenta simple con tu agenda. Mira cada cuántas semanas vuelve un cliente normal y decide en cuántos meses quieres que llegue al premio. Ejemplo de cuenta, no un dato real: si tu cliente vuelve cada 3 semanas y quieres que llegue al premio en unos 6 meses, son unas 26 semanas entre 3, o sea 8 o 9 visitas. Una tarjeta de 8 casillas encaja.</p>
+    <p>Si tienes clientes que vienen cada semana y otros cada mes, diseña para el cliente normal, no para el más fiel. El más fiel llenará varias tarjetas y está bien.</p>
+
+    <h2>Qué sellar y qué premio poner</h2>
+    <p>La regla más clara en barbería es un sello por corte. Si quieres premiar también los servicios chicos, escribe en la tarjeta qué cuenta. Lo que no puede pasar es que cada barbero selle con su propio criterio: el cliente lo nota y la tarjeta pierde valor.</p>
+    <p>En el premio, piensa en tu agenda. Un corte de regalo ocupa un turno que podrías vender; un arreglo de barba o un servicio corto ocupa menos tiempo y el cliente lo valora. Escríbelo exacto: «al sexto corte, arreglo de barba de regalo» es mejor que «premio sorpresa».</p>
+
+    <h2>Detalles de imprenta para barbería</h2>
+    <ul>
+      <li><b>Cartulina gruesa.</b> La tarjeta pasa meses en la cartera. Pide la cartulina más gruesa que tu imprenta use para tarjetas de presentación.</li>
+      <li><b>Sin brillo donde se sella.</b> Si quieres un acabado especial, que sea en el reverso; el frente sin plastificar para que la tinta agarre.</li>
+      <li><b>Espacio para el nombre del cliente.</b> En barbería ayuda: si la tarjeta se queda en el negocio, la encuentras por nombre. El reverso tiene sitio.</li>
+      <li><b>Sello propio.</b> Un sello con tu logo es más difícil de imitar que uno genérico.</li>
+    </ul>
+    <p>Medidas, sangrado y cuántas tarjetas caben en tu hoja: en la guía de <a href="/medidas-tarjeta-de-sellos/">medidas de tarjeta de sellos</a>.</p>
+
+    <h2>Cuando la tarjeta se queda en el negocio</h2>
+    <p>Muchas barberías terminan guardando las tarjetas en una caja junto al espejo, porque los clientes las olvidan. Funciona, pero se pierde la gracia de que el cliente vea cuánto le falta. La casilla «versión digital» de la ficha te muestra el mismo diseño en un celular; la guía de <a href="/tarjeta-de-sellos-digital/">tarjeta de sellos digital</a> explica cómo funciona.</p>
+    <p>Más oficios en el <a href="/plantillas-tarjetas-de-sellos/">pliego completo</a>, y si también tienes café en tu barbería, mira las <a href="/tarjetas-de-sellos-para-cafeteria/">tarjetas de sellos para cafetería</a>.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+  </div>
+  <Sigue path={path} />
+</Base>

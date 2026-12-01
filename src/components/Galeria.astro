@@ -1,0 +1,140 @@
+---
+import { DISENOS, OFICIOS, tarjetaSVG, ficha, type Oficio } from '../data/disenos';
+import Barra from './Barra.astro';
+import Mira from './Mira.astro';
+import Transicion from './Transicion.astro';
+interface Props { oficio?: Oficio; campaign: string; filtros?: boolean }
+const { oficio, campaign, filtros = false } = Astro.props;
+const lista = oficio ? DISENOS.filter((d) => d.oficio === oficio) : DISENOS;
+const primero = lista[0];
+const f0 = ficha(primero);
+const oficiosEnLista = [...new Set(lista.map((d) => d.oficio))];
+const datos = (d: typeof primero) => JSON.stringify({ id: d.id, o: OFICIOS[d.oficio], e: d.estilo, n: d.casillas, p: d.premio, ...ficha(d) });
+---
+<div class="pliego corte" id="pliego" data-galeria>
+  {filtros && (
+    <div class="filtros" role="group" aria-label="Filtra por oficio">
+      <button type="button" class="filtro" data-o="" aria-pressed="true">Todos</button>
+      {oficiosEnLista.map((o) => <button type="button" class="filtro" data-o={o} aria-pressed="false">{OFICIOS[o]}</button>)}
+    </div>
+  )}
+  <p class="cuenta" aria-live="polite" data-cuenta>{lista.length} diseños en el pliego. Toca uno para ver su ficha.</p>
+  <ul class="galeria">
+    {lista.map((d, i) => (
+      <li data-o={d.oficio}>
+        <button type="button" class="carta" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="ficha" data-f={datos(d)}>
+          <Fragment set:html={tarjetaSVG(d, { recorte: true })} />
+          <span>{OFICIOS[d.oficio]} · {d.estilo} · {d.casillas} casillas</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="pl-spec">85 × 55 mm · sangrado 3 mm · zona segura 4 mm · archivo SVG editable</p>
+</div>
+
+<section class="ficha" id="ficha" aria-labelledby="ficha-h" data-ficha>
+  <Mira />
+  <Barra />
+  <h2 id="ficha-h" data-t>Ficha: {OFICIOS[primero.oficio]} · {primero.estilo}</h2>
+  <div class="ficha-grid">
+    <div class="ficha-carta" data-svg><Fragment set:html={tarjetaSVG(primero)} /></div>
+    <div>
+      <dl class="spec">
+        <dt>Medida final</dt><dd data-k="medida">{f0.medida}</dd>
+        <dt>Sangrado</dt><dd data-k="sangrado">{f0.sangrado}</dd>
+        <dt>Zona segura</dt><dd data-k="segura">{f0.segura}</dd>
+        <dt>Casillas</dt><dd data-k="casillas">{f0.casillas}</dd>
+        <dt>Fondo</dt><dd data-k="fondo">{f0.fondo}</dd>
+        <dt>Colores</dt><dd data-k="colores">{f0.colores}</dd>
+        <dt>Archivo</dt><dd>SVG con textos editables y marcas de corte</dd>
+      </dl>
+      <div class="acciones">
+        <button type="button" class="btn" data-bajar>Descargar archivo editable</button>
+      </div>
+      <label class="casilla"><input type="checkbox" data-digital> Versión digital: ver este diseño en el celular</label>
+    </div>
+  </div>
+  <div class="digital" data-vista hidden>
+    <div class="cel"><div data-cel></div><small>Así se vería en la billetera del celular</small></div>
+    <p>El mismo diseño, sin papel: tus colores, tu logo donde dice «TU NEGOCIO» y las mismas <b data-n>{primero.casillas}</b> casillas. Cada visita se sella desde tu celular y tu cliente ve cuántas le faltan para el premio.</p>
+  </div>
+</section>
+
+<Transicion campaign={campaign} titulo="Ese diseño, en el celular de tu cliente" oculto={true}>
+  <Fragment slot="chip">
+    <p class="aim">Tus datos para crearla, listos para copiar:</p>
+    <div class="aim-chip"><span data-chip>{OFICIOS[primero.oficio]} · {primero.casillas} sellos · {primero.premio}</span><button type="button" data-copiar>Copiar</button></div>
+  </Fragment>
+</Transicion>
+
+<script>
+  const g = document.querySelector('[data-galeria]') as HTMLElement;
+  const fi = document.querySelector('[data-ficha]') as HTMLElement;
+  const tr = document.getElementById('transicion') as HTMLElement;
+  const q = (s: string, el: ParentNode = document) => el.querySelector(s) as HTMLElement;
+  let actual: any = JSON.parse((q('.carta[aria-pressed=true]', g) as HTMLElement).dataset.f || '{}');
+  let svgActual = q('[data-svg] svg', fi).outerHTML;
+
+  function verDigital() {
+    const on = (q('[data-digital]', fi) as HTMLInputElement).checked;
+    const v = q('[data-vista]', fi);
+    if (on) {
+      const s = svgActual.replace(/viewBox="[^"]+"/, 'viewBox="0 0 85 55"');
+      q('[data-cel]', fi).innerHTML = s;
+      q('[data-n]', fi).textContent = String(actual.n);
+      q('[data-chip]', tr).textContent = `${actual.o} · ${actual.n} sellos · ${actual.p}`;
+    }
+    v.hidden = !on;
+    tr.hidden = !on;
+  }
+
+  g.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const fb = t.closest('.filtro') as HTMLElement | null;
+    if (fb) {
+      const o = fb.dataset.o || '';
+      g.querySelectorAll('.filtro').forEach((b) => b.setAttribute('aria-pressed', String(b === fb)));
+      let n = 0;
+      g.querySelectorAll('.galeria li').forEach((li) => {
+        const ok = !o || (li as HTMLElement).dataset.o === o;
+        (li as HTMLElement).hidden = !ok;
+        if (ok) n++;
+      });
+      q('[data-cuenta]', g).textContent = `${n} ${n === 1 ? 'diseño' : 'diseños'} en el pliego. Toca uno para ver su ficha.`;
+      return;
+    }
+    const c = t.closest('.carta') as HTMLElement | null;
+    if (!c) return;
+    g.querySelectorAll('.carta').forEach((b) => b.setAttribute('aria-pressed', String(b === c)));
+    actual = JSON.parse(c.dataset.f || '{}');
+    svgActual = (c.querySelector('svg') as SVGElement).outerHTML.replace(/viewBox="[^"]+"/, 'viewBox="-3 -3 91 61"');
+    q('[data-svg]', fi).innerHTML = svgActual;
+    q('[data-t]', fi).textContent = `Ficha: ${actual.o} · ${actual.e}`;
+    fi.querySelectorAll('[data-k]').forEach((dd) => { dd.textContent = actual[(dd as HTMLElement).dataset.k as string]; });
+    verDigital();
+    fi.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  q('[data-digital]', fi).addEventListener('change', verDigital);
+
+  q('[data-bajar]', fi).addEventListener('click', () => {
+    // Archivo de 103 × 73 mm: 85 × 55 de corte, 3 mm de sangrado y 6 mm más para las marcas de corte.
+    const m = 'stroke="#000" stroke-width=".2"';
+    const marcas = `<g id="marcas-de-corte" ${m}><path d="M0 -9V-4M85 -9V-4M0 59V64M85 59V64M-9 0H-4M-9 55H-4M89 0H94M89 55H94"/></g>`;
+    let s = svgActual
+      .replace(/viewBox="[^"]+"/, 'viewBox="-9 -9 103 73"')
+      .replace('width="85mm"', 'width="103mm"').replace('height="55mm"', 'height="73mm"')
+      .replace('</svg>', `${marcas}<!-- Corte: 85 x 55 mm. Sangrado: 3 mm. Zona segura: 4 mm. Cambia "TU NEGOCIO" y el premio con tu editor de vectores. --></svg>`);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
+    a.download = `pliego-${actual.id}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  q('[data-copiar]', tr).addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    const txt = q('[data-chip]', tr).textContent || '';
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; }
+    catch { const r = document.createRange(); r.selectNodeContents(q('[data-chip]', tr)); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); b.textContent = 'Selecciónalo y copia'; }
+  });
+</script>

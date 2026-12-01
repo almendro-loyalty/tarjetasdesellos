@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Firma from '../components/Firma.astro';
+import Barra from '../components/Barra.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/medidas-tarjeta-de-sellos/';
+const pasos = [
+  { name: 'Confirma la medida final con tu imprenta', text: 'Pregunta a qué medida corta sus tarjetas. En el pliego usamos 85 × 55 mm.' },
+  { name: 'Agrega el sangrado', text: 'Suma 3 mm por lado al documento: una tarjeta de 85 × 55 mm se diseña en 91 × 61 mm.' },
+  { name: 'Marca la zona segura', text: 'Deja 4 mm hacia dentro del corte sin textos, casillas ni logo.' },
+  { name: 'Mide tu sello', text: 'Mide la cara del sello y dibuja casillas un poco más grandes que ese diámetro.' },
+  { name: 'Calcula cuántas caben en la hoja', text: 'Usa la calculadora para saber cuántas tarjetas salen por hoja y cuántas hojas necesitas.' },
+];
+const faq = [
+  { q: '¿Cuál es la medida estándar de una tarjeta de sellos?', a: 'No hay una sola. Se suele usar la misma medida que una tarjeta de presentación, que cambia según el país y la imprenta. En el pliego usamos 85 × 55 mm; confirma la de tu imprenta antes de diseñar.' },
+  { q: '¿Cuánto sangrado lleva?', a: 'En el pliego, 3 mm por lado. Algunas imprentas piden otro valor; si te lo dicen, usa el suyo.' },
+  { q: '¿Qué pasa si no pongo sangrado?', a: 'Si el diseño tiene fondo de color, al cortar puede quedar un hilo blanco en un borde. Si el fondo es blanco del papel, el sangrado importa menos, pero conviene dejarlo igual.' },
+  { q: '¿De qué tamaño hago las casillas?', a: 'Un poco más grandes que la cara de tu sello, para que no pise la línea. Mide el sello con una regla y suma uno o dos milímetros.' },
+];
+---
+<Base
+  title="Medidas de tarjeta de sellos: corte, sangrado y hoja"
+  description="Medida final, sangrado, zona segura y casillas de una tarjeta de sellos, explicadas para imprenta. Calcula cuántas tarjetas caben en tu hoja."
+  path={path}
+  ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Medidas', path }]), howToLd('Cómo preparar las medidas de una tarjeta de sellos', pasos), faqLd(faq)]}
+>
+  <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Medidas', path }]} />
+  <Firma texto="Ficha técnica · medidas" />
+  <h1>Medidas de una tarjeta de sellos, <em>en milímetros</em></h1>
+  <p class="lead">Lo que tu imprenta te va a preguntar, en orden: medida final, sangrado, zona segura y cuántas caben por hoja. Abajo, una calculadora para lo último.</p>
+
+  <div class="prosa">
+    <h2>Las cuatro medidas que importan</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Medida</th><th>En el pliego</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td>Medida final (corte)</td><td>85 × 55 mm</td><td>El tamaño de la tarjeta en la mano de tu cliente.</td></tr>
+        <tr><td>Sangrado</td><td>3 mm por lado → 91 × 61 mm</td><td>Que el fondo llegue al borde aunque el corte se mueva un poco.</td></tr>
+        <tr><td>Zona segura</td><td>4 mm hacia dentro → 77 × 47 mm</td><td>Que nada importante quede cortado.</td></tr>
+        <tr><td>Casillas</td><td>de 8,8 a 9,5 mm de diámetro</td><td>Que el sello entre sin pisar la línea.</td></tr>
+      </tbody>
+    </table></div>
+    <p>La medida final es la que manda. Antes de diseñar, pregúntale a tu imprenta a qué medida corta sus tarjetas: muchas usan la misma de sus tarjetas de presentación, y esa medida cambia entre países y entre talleres. Si te dice otra distinta a 85 × 55 mm, los diseños del pliego se escalan sin problema siempre que respetes la proporción o reacomodes las casillas.</p>
+  </div>
+
+  <section class="calc corte" id="calculadora" aria-labelledby="calc-h">
+    <Barra />
+    <h2 id="calc-h" style="margin-top:0;padding-right:66px">¿Cuántas caben en tu hoja?</h2>
+    <form data-calc onsubmit="return false">
+      <div class="fila">
+        <div><label for="hoja">Hoja</label>
+          <select id="hoja">
+            <option value="216x279">Carta · 216 × 279 mm</option>
+            <option value="210x297">A4 · 210 × 297 mm</option>
+            <option value="297x420">A3 · 297 × 420 mm</option>
+            <option value="279x432">Tabloide · 279 × 432 mm</option>
+            <option value="otra">Otra medida</option>
+          </select></div>
+        <div><label for="tarjeta">Tarjeta (al corte)</label>
+          <select id="tarjeta">
+            <option value="85x55">85 × 55 mm</option>
+            <option value="90x50">90 × 50 mm</option>
+            <option value="89x51">89 × 51 mm</option>
+          </select></div>
+      </div>
+      <div class="fila" data-otra hidden>
+        <div><label for="ha">Ancho de la hoja (mm)</label><input id="ha" type="number" inputmode="decimal" min="50" value="320"></div>
+        <div><label for="hl">Largo de la hoja (mm)</label><input id="hl" type="number" inputmode="decimal" min="50" value="450"></div>
+      </div>
+      <div class="fila">
+        <div><label for="san">Sangrado por lado (mm)</label><input id="san" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+        <div><label for="mar">Margen sin imprimir (mm)</label><input id="mar" type="number" inputmode="decimal" min="0" step="0.5" value="5"></div>
+      </div>
+      <div class="fila">
+        <div><label for="can">¿Cuántas tarjetas necesitas?</label><input id="can" type="number" inputmode="numeric" min="1" value="500"></div>
+        <div style="align-self:end"><button type="button" class="btn" data-calcular style="width:100%">Calcular</button></div>
+      </div>
+    </form>
+    <div class="res" aria-live="polite" data-res hidden></div>
+    <p style="font-size:13px;margin:10px 0 0">Cada tarjeta ocupa su medida más el sangrado de los dos lados. El margen es la franja del borde de la hoja que tu impresora o tu imprenta no imprime: pregúntalo.</p>
+  </section>
+
+  <div class="prosa">
+    <h2>Cómo preparar el archivo, paso a paso</h2>
+    <ol>{pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}</ol>
+
+    <h2>Sangrado: el error más común</h2>
+    <p>Cuando una imprenta corta un tiraje, la guillotina corta muchas hojas a la vez y nunca cae exactamente en la misma línea. Si tu fondo de color termina justo en el borde de la tarjeta, alguna saldrá con un filo blanco. Por eso el fondo se extiende 3 mm más allá del corte. Ese sobrante se pierde al cortar, y está bien: para eso está.</p>
+    <p>En los diseños del pliego el fondo ya llega hasta el sangrado. Si cambias el diseño, revisa que tu fondo nuevo también llegue.</p>
+
+    <h2>Zona segura: lo que no se corta</h2>
+    <p>Así como el corte puede moverse hacia fuera, también puede moverse hacia dentro. Por eso los textos, las casillas y el logo se quedan a 4 mm del borde. En los diseños con marco, el marco está justo en esa línea: si algo lo cruza, muévelo.</p>
+
+    <h2>Casillas: mide tu sello primero</h2>
+    <p>La casilla tiene que ser un poco más grande que la cara de tu sello. Mide el diámetro con una regla y suma uno o dos milímetros. En el pliego, las tarjetas de 6, 8 y 10 casillas tienen casillas de 9,5 mm, y las de 12, de 8,8 mm. Si tu sello es más grande que eso, elige menos casillas o reacomoda en una sola fila.</p>
+
+    <h2>Cuándo pedir hoja grande</h2>
+    <p>Si imprimes en casa o en una impresora de oficina, la hoja será carta o A4. Si mandas a imprenta, ella elige la hoja y te cobra por hoja o por millar. La calculadora te sirve para las dos cosas: en casa, para saber cuántas hojas comprar; en la imprenta, para entender por qué cambiar 5 mm la medida puede cambiar cuántas salen por hoja.</p>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </section>
+    <p>Los 12 diseños ya medidos están en el <a href="/plantillas-tarjetas-de-sellos/">pliego de plantillas</a>; por oficio, en <a href="/tarjetas-de-sellos-para-cafeteria/">cafetería</a> y <a href="/tarjetas-de-sellos-para-barberia/">barbería</a>. Y si tu tarjeta no va a ir en papel, la <a href="/tarjeta-de-sellos-digital/">tarjeta de sellos digital</a> no tiene sangrado ni corte.</p>
+  </div>
+  <Sigue path={path} />
+
+<script>
+  const $ = (s: string) => document.querySelector(s) as HTMLInputElement;
+  const num = (s: string) => Math.max(0, parseFloat(($(s).value || '0').replace(',', '.')) || 0);
+  const fmt = (n: number) => n.toLocaleString('es-MX');
+  $('#hoja').addEventListener('change', () => { ($('[data-otra]') as unknown as HTMLElement).hidden = $('#hoja').value !== 'otra'; });
+  $('[data-calcular]').addEventListener('click', () => {
+    const h = $('#hoja').value;
+    const [W, L] = h === 'otra' ? [num('#ha'), num('#hl')] : h.split('x').map(Number);
+    const [tw, tl] = $('#tarjeta').value.split('x').map(Number);
+    const s = num('#san'), m = num('#mar'), cant = Math.max(1, Math.round(num('#can')));
+    const uw = W - 2 * m, ul = L - 2 * m, cw = tw + 2 * s, cl = tl + 2 * s;
+    const a = { c: Math.floor(uw / cw), f: Math.floor(ul / cl), w: cw, l: cl };
+    const b = { c: Math.floor(uw / cl), f: Math.floor(ul / cw), w: cl, l: cw };
+    const best = a.c * a.f >= b.c * b.f ? a : b;
+    const n = Math.max(0, best.c) * Math.max(0, best.f);
+    const r = $('[data-res]') as unknown as HTMLElement;
+    r.hidden = false;
+    if (!n) { r.innerHTML = '<p>No cabe ninguna tarjeta con esas medidas. Revisa la hoja, el margen y el sangrado.</p>'; return; }
+    const hojas = Math.ceil(cant / n), sobran = hojas * n - cant;
+    let rects = '';
+    for (let i = 0; i < best.c; i++) for (let j = 0; j < best.f; j++) rects += `<rect x="${m + i * best.w}" y="${m + j * best.l}" width="${best.w}" height="${best.l}" fill="#E98A2C" fill-opacity=".35" stroke="#151515" stroke-width="1"/>`;
+    r.innerHTML = `<p><b class="n" data-n>${n}</b> tarjetas por hoja</p>`
+      + `<p>Acomodo: ${best.c} × ${best.f}, cada una de ${fmt(best.w)} × ${fmt(best.l)} mm con sangrado.</p>`
+      + `<p>Para ${fmt(cant)} tarjetas necesitas <b data-hojas>${fmt(hojas)}</b> hojas (te sobran ${fmt(sobran)}).</p>`
+      + `<svg class="lamina" viewBox="0 0 ${W} ${L}" role="img" aria-label="Acomodo de ${n} tarjetas en la hoja"><rect width="${W}" height="${L}" fill="#fff"/><rect x="${m}" y="${m}" width="${uw}" height="${ul}" fill="none" stroke="#8F8C84" stroke-dasharray="4 3"/>${rects}</svg>`;
+  });
+</script>
+</Base>

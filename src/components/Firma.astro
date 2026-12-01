@@ -1,0 +1,7 @@
+---
+import Mira from './Mira.astro';
+import Barra from './Barra.astro';
+interface Props { texto: string }
+const { texto } = Astro.props;
+---
+<div class="firma"><Mira clase="" /><span>{texto}</span><Barra /></div>
