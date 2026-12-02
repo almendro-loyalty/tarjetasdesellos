@@ -25,13 +25,15 @@ const faq = [
   description="12 plantillas de tarjetas de sellos por oficio con ficha técnica: medida, sangrado, zona segura y casillas. Descarga el archivo SVG editable."
   path={path}
   ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path }]), howToLd('Cómo usar una plantilla de tarjeta de sellos', pasos), faqLd(faq)]}
+  sticky={true}
 >
   <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Plantillas', path }]} />
   <Firma texto="Pliego completo · 12 diseños" />
   <h1>El pliego de <em>plantillas</em> de tarjetas de sellos</h1>
   <p class="lead">Elige el oficio, toca un diseño y lee su ficha. Si te sirve, descárgalo editable. Marca la casilla «versión digital» para ver ese mismo diseño en un celular.</p>
 
-  <Galeria campaign="plantillas-tarjetas-de-sellos" filtros={true} />
+  <p class="pasos-l"><span><b>1</b> Elige el oficio ·</span> <span><b>2</b> Toca un diseño ·</span> <span><b>3</b> Descarga el archivo</span></p>
+  <Galeria filtros={true} />
 
   <div class="prosa">
     <h2>Qué trae cada plantilla</h2>

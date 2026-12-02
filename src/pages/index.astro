@@ -21,19 +21,25 @@ const faq = [
   sticky={true}
 >
   <section class="hero pliego-fondo">
-    <div>
+    <div class="h-a">
       <p class="kicker">Galería por oficio · taller abierto</p>
       <h1>Tarjetas de sellos para imprimir, <em>por oficio</em> y con ficha técnica</h1>
-      <p>Un pliego con 12 diseños de tarjeta de sellos para cafetería, barbería, panadería, lavandería, heladería y estética. Cada uno trae su ficha: medida al corte, sangrado, zona segura, casillas y colores. Lo descargas editable y lo llevas a tu imprenta.</p>
-      <p><a class="btn" href="/plantillas-tarjetas-de-sellos/">Ver el pliego completo</a></p>
+      <p class="frase">Plantillas por oficio, listas para mandar a la imprenta.</p>
+      <a class="btn btn-heroe" href="/plantillas-tarjetas-de-sellos/">Ver las plantillas</a>
     </div>
-    <div class="pliego corte">
-      <ul class="galeria mini">
-        {muestra.map((d) => (
-          <li><a class="carta" href={destino[d.oficio] ?? '/plantillas-tarjetas-de-sellos/'}><Fragment set:html={tarjetaSVG(d, { recorte: true })} /><span>{OFICIOS[d.oficio]} · {d.casillas} casillas</span></a></li>
-        ))}
-      </ul>
-      <p class="pl-spec">85 × 55 mm · sangrado 3 mm · 10 casillas · archivo editable</p>
+    <div class="h-c">
+      <p class="pasos-l"><span><b>1</b> Elige el oficio ·</span> <span><b>2</b> Toca un diseño ·</span> <span><b>3</b> Descarga el archivo</span></p>
+      <div class="pliego corte">
+        <ul class="galeria mini">
+          {muestra.map((d) => (
+            <li><a class="carta" href={destino[d.oficio] ?? '/plantillas-tarjetas-de-sellos/'}><Fragment set:html={tarjetaSVG(d, { recorte: true })} /><span>{OFICIOS[d.oficio]} · {d.casillas} casillas</span></a></li>
+          ))}
+        </ul>
+        <p class="pl-spec">85 × 55 mm · sangrado 3 mm · 10 casillas · archivo editable</p>
+      </div>
+    </div>
+    <div class="h-b">
+      <p>Un pliego con 12 diseños de tarjeta de sellos para cafetería, barbería, panadería, lavandería, heladería y estética. Cada uno trae su ficha: medida al corte, sangrado, zona segura, casillas y colores. Lo descargas editable y lo llevas a tu imprenta.</p>
     </div>
   </section>
 
@@ -83,5 +89,5 @@ const faq = [
     {faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
   </section>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>

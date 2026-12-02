@@ -3,8 +3,8 @@ import { DISENOS, OFICIOS, tarjetaSVG, ficha, type Oficio } from '../data/diseno
 import Barra from './Barra.astro';
 import Mira from './Mira.astro';
 import Transicion from './Transicion.astro';
-interface Props { oficio?: Oficio; campaign: string; filtros?: boolean }
-const { oficio, campaign, filtros = false } = Astro.props;
+interface Props { oficio?: Oficio; filtros?: boolean }
+const { oficio, filtros = false } = Astro.props;
 const lista = oficio ? DISENOS.filter((d) => d.oficio === oficio) : DISENOS;
 const primero = lista[0];
 const f0 = ficha(primero);
@@ -60,7 +60,7 @@ const datos = (d: typeof primero) => JSON.stringify({ id: d.id, o: OFICIOS[d.ofi
   </div>
 </section>
 
-<Transicion campaign={campaign} titulo="Ese diseño, en el celular de tu cliente" oculto={true}>
+<Transicion titulo="Ese diseño, en el celular de tu cliente" oculto={true}>
   <Fragment slot="chip">
     <p class="aim">Tus datos para crearla, listos para copiar:</p>
     <div class="aim-chip"><span data-chip>{OFICIOS[primero.oficio]} · {primero.casillas} sellos · {primero.premio}</span><button type="button" data-copiar>Copiar</button></div>
@@ -68,6 +68,8 @@ const datos = (d: typeof primero) => JSON.stringify({ id: d.id, o: OFICIOS[d.ofi
 </Transicion>
 
 <script>
+  // D2: el primer resultado de la herramienta (ficha, descarga o versión digital) avisa a la barra.
+  const avisar = () => document.dispatchEvent(new CustomEvent('alm:resultado'));
   const g = document.querySelector('[data-galeria]') as HTMLElement;
   const fi = document.querySelector('[data-ficha]') as HTMLElement;
   const tr = document.getElementById('transicion') as HTMLElement;
@@ -112,10 +114,11 @@ const datos = (d: typeof primero) => JSON.stringify({ id: d.id, o: OFICIOS[d.ofi
     q('[data-t]', fi).textContent = `Ficha: ${actual.o} · ${actual.e}`;
     fi.querySelectorAll('[data-k]').forEach((dd) => { dd.textContent = actual[(dd as HTMLElement).dataset.k as string]; });
     verDigital();
+    avisar();
     fi.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
-  q('[data-digital]', fi).addEventListener('change', verDigital);
+  q('[data-digital]', fi).addEventListener('change', () => { verDigital(); avisar(); });
 
   q('[data-bajar]', fi).addEventListener('click', () => {
     // Archivo de 103 × 73 mm: 85 × 55 de corte, 3 mm de sangrado y 6 mm más para las marcas de corte.
@@ -129,6 +132,7 @@ const datos = (d: typeof primero) => JSON.stringify({ id: d.id, o: OFICIOS[d.ofi
     a.href = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }));
     a.download = `pliego-${actual.id}.svg`;
     document.body.appendChild(a); a.click(); a.remove();
+    avisar();
   });
 
   q('[data-copiar]', tr).addEventListener('click', async (e) => {

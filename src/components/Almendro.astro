@@ -1,9 +1,9 @@
 ---
 import { almendroUrl } from '../data/site';
 import Barra from './Barra.astro';
-interface Props { campaign: string; ampliada?: boolean }
-const { campaign, ampliada = false } = Astro.props;
-const href = almendroUrl(campaign);
+interface Props { ampliada?: boolean }
+const { ampliada = false } = Astro.props;
+const href = almendroUrl('bloque', Astro.url.pathname);
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
   <Barra />
