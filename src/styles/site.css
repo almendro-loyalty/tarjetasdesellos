@@ -207,3 +207,6 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
 
 /* fuente de texto para párrafos (Juan, 2-dic) */
 main :is(p,li,dd,blockquote){font-family:var(--fb);font-size:17px}
+/* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
+.heroe-foto{margin:28px auto 36px;max-width:800px}
+.heroe-foto img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--c2),3px 3px 0 var(--c5)}
