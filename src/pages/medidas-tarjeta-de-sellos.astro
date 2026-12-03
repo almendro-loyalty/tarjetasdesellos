@@ -5,6 +5,7 @@ import Firma from '../components/Firma.astro';
 import Barra from '../components/Barra.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/medidas-tarjeta-de-sellos/';
 const pasos = [
   { name: 'Confirma la medida final con tu imprenta', text: 'Pregunta a qué medida corta sus tarjetas. En el pliego usamos 85 × 55 mm.' },
@@ -108,6 +109,7 @@ const faq = [
     </section>
     <p>Los 12 diseños ya medidos están en el <a href="/plantillas-tarjetas-de-sellos/">pliego de plantillas</a>; por oficio, en <a href="/tarjetas-de-sellos-para-cafeteria/">cafetería</a> y <a href="/tarjetas-de-sellos-para-barberia/">barbería</a>. Y si tu tarjeta no va a ir en papel, la <a href="/tarjeta-de-sellos-digital/">tarjeta de sellos digital</a> no tiene sangrado ni corte.</p>
   </div>
+  <BloqueGuia tema="las medidas en milímetros" ruta="/medidas-tarjeta-de-sellos/" />
   <Sigue path={path} />
 
 <script>

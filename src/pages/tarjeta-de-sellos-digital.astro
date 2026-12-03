@@ -18,16 +18,16 @@ const faq = [
 ];
 ---
 <Base
-  title="Tarjeta de sellos digital: tu diseño en el celular"
-  description="Qué es una tarjeta de sellos digital, qué cambia frente al papel y cómo pasar tu diseño impreso al celular de tu cliente sin perder tu marca."
+  title="Tu tarjeta impresa, al celular: el mismo diseño | Pliego"
+  description="Cómo llevar el diseño de tu tarjeta impresa al celular de tu cliente: qué se conserva (logo, colores, casillas, premio), qué cambia y qué no resuelve."
   path={path}
   ld={[breadcrumbLd([{ name: 'Inicio', path: '/' }, { name: 'Tarjeta digital', path }]), faqLd(faq)]}
   sticky={true}
 >
   <Migas items={[{ name: 'Inicio', path: '/' }, { name: 'Tarjeta digital', path }]} />
   <Firma texto="Del pliego al celular" />
-  <h1>La tarjeta de sellos digital: <em>el mismo diseño</em>, sin papel</h1>
-  <p class="lead">Una tarjeta de sellos digital es tu tarjeta de papel guardada en el celular de tu cliente. Mismo nombre, mismos colores, mismas casillas, mismo premio. Lo que desaparece es lo que el taller conoce bien: el corte, el sangrado, la tinta que se corre y la tarjeta que se queda en otra cartera.</p>
+  <h1>Del pliego al celular: <em>lleva tu diseño impreso</em> sin rehacerlo</h1>
+  <p class="lead">Si tus clientes ya reconocen tu tarjeta impresa, no hace falta rediseñarla para llevarla al celular. El nombre, los colores, las casillas y el premio pasan tal cual; lo que se queda en el taller es el corte, el sangrado, la tinta que se corre y la tarjeta que termina en otra cartera.</p>
 
   <div class="digital" style="max-width:820px">
     <div class="cel"><Fragment set:html={tarjetaSVG(ej, { recorte: true })} /><small>Versión digital · ejemplo</small></div>

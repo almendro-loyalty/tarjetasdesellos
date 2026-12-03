@@ -1,0 +1,12 @@
+---
+// Bloque corto al final de cada guía (Fase 2, aprobado por Juan el 3-dic-2026). Estilo: clases ya existentes del sitio.
+import { almendroUrl } from '../data/site';
+interface Props { tema: string; ruta: string }
+const { tema, ruta } = Astro.props;
+const href = almendroUrl('guia', ruta);
+---
+<aside class="trans" data-bloque="guia" aria-label="Nuestra recomendación">
+  <p class="trans-t">Ya tienes {tema} para la imprenta. Si prefieres no reimprimir cada tiraje, la tarjeta de lealtad digital Almendro lleva ese mismo diseño al celular de tu cliente, donde no se dobla ni se moja.</p>
+  <p class="trans-t">Datos de taller: armarla toma 47 segundos, y el plan, menos de $1 al día. Su límite: no admite puntos ni cashback.</p>
+  <a class="btn" href={href} rel="sponsored noopener">Manda tu diseño al celular →</a>
+</aside>
